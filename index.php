@@ -4,6 +4,9 @@ session_start();
 $error = $_SESSION['error'] ?? [];
 unset($_SESSION['error']);
 
+$success = $_SESSION['success'] ?? '';
+unset($_SESSION['success']);
+
 $jenis = $_GET['jenis'] ?? '';
 
 $nama = '';
@@ -45,10 +48,9 @@ elseif ($jenis == "mysql") {
     if (!$conn->connect_error) {
 
         $result = $conn->query(
-            "SELECT * FROM permohonan
-            ORDER BY id DESC
-            LIMIT 1"
-        );
+        "SELECT * FROM permohonan
+         ORDER BY id DESC
+         LIMIT 1");
 
         if ($result->num_rows > 0) {
 
@@ -86,6 +88,12 @@ elseif ($jenis == "mysql") {
     </div>
 
     <h2 class="mb-4">Borang Permohonan Kerja</h2>
+
+    <?php if($success != '') { ?>
+        <div class="alert alert-success">
+            <?php echo $success; ?>
+        </div>
+    <?php } ?>
 
     <form action="proses.php" method="POST">
 
@@ -129,7 +137,7 @@ elseif ($jenis == "mysql") {
         </div>
 
         <div class="mb-3">
-            <label>Jawatan Dipohon</label>
+            <label>Jawatan Yang Dimohon</label>
 
             <input type="text"
                    name="jawatan"
@@ -144,8 +152,7 @@ elseif ($jenis == "mysql") {
         <div class="mb-3">
             <label>Kelayakan Akademik</label>
 
-            <select name="kelayakan"
-                    class="form-select">
+            <select name="kelayakan" class="form-select">
 
                 <option value="">Pilih</option>
 
@@ -181,7 +188,7 @@ elseif ($jenis == "mysql") {
     <hr>
 
     <p><b>Session:</b> Data hilang selepas tutup browser</p>
-    <p><b>Cookies:</b> Data hilang selepas 1 minit</p>
+    <p><b>Cookies:</b> Data hilang selepas 5 minit</p>
     <p><b>MySQL:</b> Data kekal dalam database</p>
 
 </div>

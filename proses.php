@@ -29,8 +29,8 @@ if(empty($kelayakan)){
     $error['kelayakan'] = "*Sila pilih kelayakan akademik.";
 }
 
-if(!empty($error)){
-
+if(!empty($error))
+{
     $_SESSION['error'] = $error;
 
     header("Location:index.php");
@@ -47,11 +47,13 @@ $data = [
 
 $_SESSION['permohonan'] = $data;
 
-setcookie("nama", $nama, time()+60, "/");
-setcookie("telefon", $telefon, time()+60, "/");
-setcookie("email", $email, time()+60, "/");
-setcookie("jawatan", $jawatan, time()+60, "/");
-setcookie("kelayakan", $kelayakan, time()+60, "/");
+$expiration = time() + (5 * 60);
+
+setcookie("nama", $nama, $expiration, "/");
+setcookie("telefon", $telefon, $expiration, "/");
+setcookie("email", $email, $expiration, "/");
+setcookie("jawatan", $jawatan, $expiration, "/");
+setcookie("kelayakan", $kelayakan, $expiration, "/");
 
 $conn = new mysqli(
     "localhost",
@@ -60,8 +62,8 @@ $conn = new mysqli(
     "borang_kerja"
 );
 
-if (!$conn->connect_error) {
-
+if (!$conn->connect_error)
+{
     $stmt = $conn->prepare(
         "INSERT INTO permohonan
         (nama, telefon, email, jawatan, kelayakan)
@@ -83,6 +85,8 @@ if (!$conn->connect_error) {
     $conn->close();
 }
 
-header("Location:index.php");
+$_SESSION['success'] = "Permohonan berjaya dihantar.";
+
+header("Location:index.php?jenis=session");
 exit();
 ?>
