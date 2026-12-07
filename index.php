@@ -181,7 +181,7 @@ elseif ($jenis == "mysql") {
     <hr>
 
     <p><b>Session:</b> Data hilang selepas tutup browser</p>
-    <p><b>Cookies:</b> Data hilang selepas 5 saat</p>
+    <p><b>Cookies:</b> Data hilang selepas 1 minit</p>
     <p><b>MySQL:</b> Data kekal dalam database</p>
 
 </div>

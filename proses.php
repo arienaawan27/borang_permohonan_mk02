@@ -47,11 +47,11 @@ $data = [
 
 $_SESSION['permohonan'] = $data;
 
-setcookie("nama", $nama, time()+5, "/");
-setcookie("telefon", $telefon, time()+5, "/");
-setcookie("email", $email, time()+5, "/");
-setcookie("jawatan", $jawatan, time()+5, "/");
-setcookie("kelayakan", $kelayakan, time()+5, "/");
+setcookie("nama", $nama, time()+60, "/");
+setcookie("telefon", $telefon, time()+60, "/");
+setcookie("email", $email, time()+60, "/");
+setcookie("jawatan", $jawatan, time()+60, "/");
+setcookie("kelayakan", $kelayakan, time()+60, "/");
 
 $conn = new mysqli(
     "localhost",
