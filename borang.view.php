@@ -19,10 +19,12 @@
 
     <h2 class="mb-4">Borang Permohonan Kerja</h2>
 
-    <?php if($success != '') { ?>
+    <?php if ($success != '') { ?>
+
         <div class="alert alert-success">
-            <?php echo $success; ?>
+            <?php echo papar($success); ?>
         </div>
+
     <?php } ?>
 
     <form action="proses.php" method="POST">
@@ -33,10 +35,10 @@
             <input type="text"
                    name="nama"
                    class="form-control"
-                   value="<?php echo $nama; ?>">
+                   value="<?php echo papar($nama); ?>">
 
             <small class="text-danger">
-                <?php echo $error['nama'] ?? ''; ?>
+                <?php echo papar($error['nama'] ?? ''); ?>
             </small>
         </div>
 
@@ -46,10 +48,10 @@
             <input type="text"
                    name="telefon"
                    class="form-control"
-                   value="<?php echo $telefon; ?>">
+                   value="<?php echo papar($telefon); ?>">
 
             <small class="text-danger">
-                <?php echo $error['telefon'] ?? ''; ?>
+                <?php echo papar($error['telefon'] ?? ''); ?>
             </small>
         </div>
 
@@ -59,10 +61,10 @@
             <input type="email"
                    name="email"
                    class="form-control"
-                   value="<?php echo $email; ?>">
+                   value="<?php echo papar($email); ?>">
 
             <small class="text-danger">
-                <?php echo $error['email'] ?? ''; ?>
+                <?php echo papar($error['email'] ?? ''); ?>
             </small>
         </div>
 
@@ -72,10 +74,10 @@
             <input type="text"
                    name="jawatan"
                    class="form-control"
-                   value="<?php echo $jawatan; ?>">
+                   value="<?php echo papar($jawatan); ?>">
 
             <small class="text-danger">
-                <?php echo $error['jawatan'] ?? ''; ?>
+                <?php echo papar($error['jawatan'] ?? ''); ?>
             </small>
         </div>
 
@@ -87,29 +89,29 @@
                 <option value="">Pilih</option>
 
                 <option value="SPM"
-                <?php if($kelayakan=="SPM") echo "selected"; ?>>
+                <?php if ($kelayakan == "SPM") echo "selected"; ?>>
                     SPM
                 </option>
 
                 <option value="Diploma"
-                <?php if($kelayakan=="Diploma") echo "selected"; ?>>
+                <?php if ($kelayakan == "Diploma") echo "selected"; ?>>
                     Diploma
                 </option>
 
                 <option value="Ijazah"
-                <?php if($kelayakan=="Ijazah") echo "selected"; ?>>
+                <?php if ($kelayakan == "Ijazah") echo "selected"; ?>>
                     Ijazah
                 </option>
 
             </select>
 
             <small class="text-danger">
-                <?php echo $error['kelayakan'] ?? ''; ?>
+                <?php echo papar($error['kelayakan'] ?? ''); ?>
             </small>
         </div>
 
         <button type="submit"
-        class="btn btn-primary w-100">
+                class="btn btn-primary w-100">
             Hantar Permohonan
         </button>
 
@@ -117,7 +119,7 @@
 
     <hr>
 
-    <p><b>Session:</b> Data hilang selepas tutup browser.</p>
+    <p><b>Session:</b> Data disimpan sepanjang session aktif.</p>
     <p><b>Cookies:</b> Data hilang selepas 5 minit.</p>
     <p><b>MySQL:</b> Data kekal dalam database.</p>
 

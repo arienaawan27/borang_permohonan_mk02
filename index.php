@@ -15,15 +15,30 @@ $email = '';
 $jawatan = '';
 $kelayakan = '';
 
-if ($jenis == "session") {
+if (isset($_SESSION['old_input'])) {
+
+    $data = $_SESSION['old_input'];
+
+    $nama = $data['nama'] ?? '';
+    $telefon = $data['telefon'] ?? '';
+    $email = $data['email'] ?? '';
+    $jawatan = $data['jawatan'] ?? '';
+    $kelayakan = $data['kelayakan'] ?? '';
+
+    unset($_SESSION['old_input']);
+}
+
+elseif ($jenis == "session") {
 
     if (isset($_SESSION['permohonan'])) {
 
-        $nama = $_SESSION['permohonan']['nama'];
-        $telefon = $_SESSION['permohonan']['telefon'];
-        $email = $_SESSION['permohonan']['email'];
-        $jawatan = $_SESSION['permohonan']['jawatan'];
-        $kelayakan = $_SESSION['permohonan']['kelayakan'];
+        $data = $_SESSION['permohonan'];
+
+        $nama = $data['nama'];
+        $telefon = $data['telefon'];
+        $email = $data['email'];
+        $jawatan = $data['jawatan'];
+        $kelayakan = $data['kelayakan'];
     }
 }
 
@@ -36,6 +51,7 @@ elseif ($jenis == "cookies") {
     $kelayakan = $_COOKIE['kelayakan'] ?? '';
 }
 
+// MYSQL
 elseif ($jenis == "mysql") {
 
     $conn = new mysqli(
@@ -45,26 +61,41 @@ elseif ($jenis == "mysql") {
         "borang_kerja"
     );
 
-    if (!$conn->connect_error) {
-
-        $result = $conn->query(
-        "SELECT * FROM permohonan
-         ORDER BY id DESC
-         LIMIT 1");
-
-        if ($result->num_rows > 0) {
-
-            $row = $result->fetch_assoc();
-
-            $nama = $row['nama'];
-            $telefon = $row['telefon'];
-            $email = $row['email'];
-            $jawatan = $row['jawatan'];
-            $kelayakan = $row['kelayakan'];
-        }
-
-        $conn->close();
+    if ($conn->connect_error) {
+        die("Database connection failed.");
     }
+
+    $stmt = $conn->prepare(
+        "SELECT nama, telefon, email, jawatan, kelayakan
+         FROM permohonan
+         WHERE id = 1"
+    );
+
+    $stmt->execute();
+
+    $result = $stmt->get_result();
+
+    if ($row = $result->fetch_assoc()) {
+
+        $nama = $row['nama'];
+        $telefon = $row['telefon'];
+        $email = $row['email'];
+        $jawatan = $row['jawatan'];
+        $kelayakan = $row['kelayakan'];
+    }
+
+    $stmt->close();
+    $conn->close();
+}
+
+function papar($value) {
+
+    return htmlspecialchars(
+        $value,
+        ENT_QUOTES,
+        'UTF-8'
+    );
 }
 
 require 'borang.view.php';
+?>
