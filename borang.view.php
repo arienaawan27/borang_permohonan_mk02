@@ -11,13 +11,30 @@
 
 <div class="container mt-5">
 
+    <!-- BUTANG SESSION, COOKIES DAN MYSQL -->
+
     <div class="text-end mb-3">
-        <a href="index.php?jenis=session">[Session]</a>
-        <a href="index.php?jenis=cookies">[Cookies]</a>
-        <a href="index.php?jenis=mysql">[MySQL]</a>
+
+        <a href="index.php?jenis=session"
+           class="btn btn-success">
+            Session
+        </a>
+
+        <a href="index.php?jenis=cookies"
+           class="btn btn-success">
+            Cookies
+        </a>
+
+        <a href="index.php?jenis=mysql"
+           class="btn btn-success">
+            MySQL
+        </a>
+
     </div>
 
     <h2 class="mb-4">Borang Permohonan Kerja</h2>
+
+    <!-- SUCCESS MESSAGE -->
 
     <?php if ($success != '') { ?>
 
@@ -27,10 +44,17 @@
 
     <?php } ?>
 
-    <form action="proses.php" method="POST">
+    <!-- BORANG PERMOHONAN KERJA -->
+
+    <form action="proses.php" method="POST" novalidate>
+
+        <!-- NAMA -->
 
         <div class="mb-3">
-            <label>Nama</label>
+
+            <label class="form-label">
+                Nama <span class="text-danger">*</span>
+            </label>
 
             <input type="text"
                    name="nama"
@@ -40,10 +64,16 @@
             <small class="text-danger">
                 <?php echo papar($error['nama'] ?? ''); ?>
             </small>
+
         </div>
 
+        <!-- NO TELEFON -->
+
         <div class="mb-3">
-            <label>No Telefon</label>
+
+            <label class="form-label">
+                No Telefon <span class="text-danger">*</span>
+            </label>
 
             <input type="text"
                    name="telefon"
@@ -53,10 +83,16 @@
             <small class="text-danger">
                 <?php echo papar($error['telefon'] ?? ''); ?>
             </small>
+
         </div>
 
+        <!-- EMAIL -->
+
         <div class="mb-3">
-            <label>Email</label>
+
+            <label class="form-label">
+                Email <span class="text-danger">*</span>
+            </label>
 
             <input type="email"
                    name="email"
@@ -66,10 +102,17 @@
             <small class="text-danger">
                 <?php echo papar($error['email'] ?? ''); ?>
             </small>
+
         </div>
 
+        <!-- JAWATAN -->
+
         <div class="mb-3">
-            <label>Jawatan Yang Dimohon</label>
+
+            <label class="form-label">
+                Jawatan Yang Dimohon
+                <span class="text-danger">*</span>
+            </label>
 
             <input type="text"
                    name="jawatan"
@@ -79,12 +122,20 @@
             <small class="text-danger">
                 <?php echo papar($error['jawatan'] ?? ''); ?>
             </small>
+
         </div>
 
-        <div class="mb-3">
-            <label>Kelayakan Akademik</label>
+        <!-- KELAYAKAN AKADEMIK -->
 
-            <select name="kelayakan" class="form-select">
+        <div class="mb-3">
+
+            <label class="form-label">
+                Kelayakan Akademik
+                <span class="text-danger">*</span>
+            </label>
+
+            <select name="kelayakan"
+                    class="form-select">
 
                 <option value="">Pilih</option>
 
@@ -108,7 +159,10 @@
             <small class="text-danger">
                 <?php echo papar($error['kelayakan'] ?? ''); ?>
             </small>
+
         </div>
+
+        <!-- BUTTON HANTAR PERMOHONAN -->
 
         <button type="submit"
                 class="btn btn-primary w-100">
@@ -116,12 +170,6 @@
         </button>
 
     </form>
-
-    <hr>
-
-    <p><b>Session:</b> Data disimpan sepanjang session aktif.</p>
-    <p><b>Cookies:</b> Data hilang selepas 5 minit.</p>
-    <p><b>MySQL:</b> Data kekal dalam database.</p>
 
 </div>
 
